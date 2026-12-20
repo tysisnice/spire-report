@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slay the Spire 2 · Run report</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#edca86;--line:#99825a73}
+body{margin:0;color:#f6eedb;background:radial-gradient(ellipse at 50% -5%,#243545 0%,#101923 45%,#090e16 80%);font:16px/1.48 "Segoe UI",Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(120deg,#f5f3da04 0 1px,transparent 1px 5px)}
+main{width:min(1310px,93%);margin:auto;padding:32px 0 38px}
+header{text-align:center;margin:0 auto 28px;position:relative}
+.ribbon{display:flex;align-items:center;justify-content:center;gap:16px;letter-spacing:.29em;font-size:.75rem;color:var(--gold);font-weight:700;text-transform:uppercase}
+.ribbon:before,.ribbon:after{content:"";width:clamp(12px,10vw,140px);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.ribbon:after{transform:scaleX(-1)}
+h1,h2,h3{margin:0;font-family:Georgia,"Times New Roman",serif;line-height:1.08}
+h1{font-size:clamp(2.4rem,5.4vw,5.3rem);letter-spacing:-.046em;text-shadow:0 4px 1px #080f18,0 0 32px #ffdfac21;margin:6px 0 12px}
+h1 span{color:var(--gold)}
+.crest{display:block;margin:auto;width:min(96%,476px);height:22px}
+.party{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+article{background:linear-gradient(155deg,var(--shade),#101822 55%,#121b26);border:1px solid var(--line);border-radius:14px;position:relative;isolation:isolate;box-shadow:0 14px 28px #02040955,inset 0 0 0 4px #080f1980;overflow:hidden}
+.art{display:block;width:100%;margin:0 auto -3%;mask-image:linear-gradient(#000 77%,transparent)}
+article:after{content:"";position:absolute;inset:5px;border:1px solid #f4ce811f;border-radius:9px;pointer-events:none}
+.bio{padding:0 clamp(17px,1.65vw,26px) 22px;position:relative}
+.name{display:flex;align-items:center;justify-content:space-between;gap:5px}
+h3{font-size:clamp(1.85rem,2.5vw,2.35rem);letter-spacing:-.025em}
+.size{font-weight:600;font-variant-numeric:tabular-nums;color:#ebd4aa;display:flex;align-items:center;gap:5px;font-size:.83rem}
+.size svg{width:17px}
+.vibe{font-size:.92rem;color:var(--accent);margin:7px 0 14px;line-height:1.5;font-weight:650;padding-bottom:13px;border-bottom:1px solid #ffffff1f}
+.vibe span{font-size:.66rem;letter-spacing:.11em;text-transform:uppercase;margin-right:7px;color:#c0c7d2}
+p{margin:0;color:#d8dee6}
+p+p{margin-top:12px}
+.bio b{color:var(--accent);font-weight:600}
+.tiers{display:grid;grid-template-columns:minmax(180px,24%) 1fr;gap:0 22px;padding:20px 26px;background:linear-gradient(115deg,#272728a8,#101924);border:1px solid var(--line);border-radius:14px;margin-top:23px;align-items:center}
+.tiers h2{grid-row:1/3;text-align:center;font-size:clamp(1.65rem,2.5vw,2.2rem);letter-spacing:-.035em}
+.tiers h2 svg{display:block;margin:0 auto 8px;width:56px;color:var(--gold)}
+.row{display:grid;grid-template-columns:145px 1fr;gap:18px;padding:8px 0;align-items:center}
+.row strong{color:#ffde9e;font-size:.81rem;text-transform:uppercase;letter-spacing:.085em;background:#e7b96116;border:1px solid #e7b96155;border-radius:6px;text-align:center;padding:7px 0}
+.row+.row strong{color:#ccd2e0;border-color:#78889e77;background:#98b7e318}
+.row b{color:#fff5de}
+.note{text-align:center;font-size:.92rem;color:#b8c4d1;max-width:920px;margin:17px auto 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1100px){.party{grid-template-columns:repeat(2,minmax(0,1fr))}.art{max-height:330px}.bio{padding:0 25px 24px}.tiers{display:block}.tiers h2{margin-bottom:12px}.tiers h2 svg{display:inline-block;vertical-align:middle;margin:0 12px 5px 0;width:40px}}
+@media(max-width:630px){main{width:91%;max-width:440px;padding-top:23px}.ribbon{font-size:.63rem;letter-spacing:.16em;gap:8px}.party{grid-template-columns:1fr}header{margin-bottom:17px}.art{max-height:none}.tiers{padding:21px}.row{grid-template-columns:1fr;gap:8px}.row strong{width:fit-content;padding:5px 10px}.bio{padding:0 21px 24px}.tiers h2 svg{display:block;margin:0 auto 6px}}
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}article,.tiers{break-inside:avoid}}.rank{color:var(--gold);font-size:.72em;vertical-align:.08em}
+.summary{margin:11px auto 0;max-width:800px;text-wrap:balance}
+.summary strong{color:var(--gold)}
+.vibe{letter-spacing:.05em}
+.size{white-space:nowrap}
+@media(min-width:1101px) and (max-width:1200px){.bio{padding-inline:15px}.size svg{display:none}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<path id="star" d="M0 -6L1.5 -1.5L5 0L1.5 1.5L0 6L-1.5 1.5L-5 0L-1.5 -1.5Z"/>
+<path id="ruins" d="M0 134L9 129V78L15 69L19 40L22 72L28 77V149L37 154V120L44 100L50 122V164L93 191L149 208L164 216H0Z M15 91V109H20V91Z" fill-rule="evenodd"/>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+<linearGradient id="bone" x2=".35" y2="1"><stop stop-color="#fff8cb"/><stop offset="1" stop-color="#a0d3ba"/></linearGradient><linearGradient id="soul" x2=".35" y2="1"><stop stop-color="#fffaff"/><stop offset="1" stop-color="#bf7aff"/></linearGradient><linearGradient id="ice" x2=".35" y2="1"><stop stop-color="#fafcff"/><stop offset="1" stop-color="#81c8ff"/></linearGradient><linearGradient id="iron" x2=".35" y2="1"><stop stop-color="#825467"/><stop offset="1" stop-color="#231529"/></linearGradient>
+</defs></svg>
+<main>
+<header>
+<div class="ribbon">Game night &nbsp;✦&nbsp; Run report</div>
+<h1>Slay the Spire <span>2</span></h1>
+<svg aria-hidden="true" class="crest" viewBox="0 0 476 22" fill="#efcb88"><path d="M0 11L208 10L221 11L208 12ZM476 11L268 10L255 11L268 12ZM238 0L247 11L238 22L229 11Z"/><path fill="#4a3229" d="M238 5L243 11L238 17L233 11Z"/><use href="#star" x="224" y="11"/><use href="#star" x="252" y="11"/></svg>
+<p class="summary"><strong>Provisional ranking · Low confidence</strong><br>Best to worst for these snapshots only, weighing observed moves and build strength together. This is a close call, not a verdict on overall player skill.</p>
+</header>
+<section class="party"><h2 class="sr">Snapshots ranked best to worst</h2>
+<article style="--accent:#d3a0ff;--shade:#5a3186">
+<svg class="art" aria-hidden="true" viewBox="0 0 320 214" preserveAspectRatio="xMidYMid slice" style="color:#d3a0ff">
+<!-- A spectral hand summons a violet Soul -->
+<defs><radialGradient id="sky1" cy=".46" r=".7"><stop stop-color="#d3a0ff"/><stop offset=".46" stop-color="#5a3186"/><stop offset="1" stop-color="#180f31"/></radialGradient></defs>
+<path fill="url(#sky1)" d="M0 0h320v214H0z"/>
+<g fill="none" stroke="currentColor" stroke-width=".85" opacity=".7"><circle cx="160" cy="97" r="83"/><circle cx="160" cy="97" r="89" stroke-dasharray="1 5"/><path d="M7 61V19L19 7H83M237 7H301L313 19V61M10 42L42 10M278 10L310 42"/></g>
+<path fill="#180f31" opacity=".54" d="M0 134L18 99L39 124L45 117L79 161L103 149L172 197L220 136L237 147L280 94L289 126L320 82V214H0Z"/>
+<g fill="#180f31"><use href="#ruins"/><use href="#ruins" transform="translate(320 12) scale(-1 1)"/></g>
+<g fill="currentColor"><use href="#star" x="43" y="57"/><circle cx="150" cy="114" r="0.89" opacity=".68"/><circle cx="257" cy="171" r="1.35" opacity=".68"/><circle cx="71" cy="67" r="0.43" opacity=".68"/><circle cx="178" cy="124" r="0.89" opacity=".68"/><circle cx="285" cy="20" r="1.35" opacity=".68"/><use href="#star" x="99" y="77"/><circle cx="206" cy="134" r="0.89" opacity=".68"/><circle cx="20" cy="30" r="1.35" opacity=".68"/><circle cx="127" cy="87" r="0.43" opacity=".68"/><circle cx="234" cy="144" r="0.89" opacity=".68"/><circle cx="48" cy="40" r="1.35" opacity=".68"/><use href="#star" x="155" y="97"/><circle cx="262" cy="154" r="0.89" opacity=".68"/><circle cx="76" cy="50" r="1.35" opacity=".68"/><circle cx="183" cy="107" r="0.43" opacity=".68"/><circle cx="290" cy="164" r="0.89" opacity=".68"/><circle cx="104" cy="60" r="1.35" opacity=".68"/><use href="#star" x="211" y="117"/><circle cx="25" cy="13" r="0.89" opacity=".68"/><circle cx="132" cy="70" r="1.35" opacity=".68"/><circle cx="239" cy="127" r="0.43" opacity=".68"/><circle cx="53" cy="23" r="0.89" opacity=".68"/><circle cx="160" cy="80" r="1.35" opacity=".68"/><use href="#star" x="267" y="137"/><circle cx="81" cy="33" r="0.89" opacity=".68"/><circle cx="188" cy="90" r="1.35" opacity=".68"/><circle cx="295" cy="147" r="0.43" opacity=".68"/><circle cx="109" cy="43" r="0.89" opacity=".68"/><circle cx="216" cy="100" r="1.35" opacity=".68"/><use href="#star" x="30" y="157"/><circle cx="137" cy="53" r="0.89" opacity=".68"/><circle cx="244" cy="110" r="1.35" opacity=".68"/><circle cx="58" cy="167" r="0.43" opacity=".68"/></g>
+<g fill="none" stroke="currentColor"><path d="M82 113L159 16L235 113ZM81 53H238L160 146Z" opacity=".48"/><ellipse cx="160" cy="122" rx="81" ry="11"/><ellipse cx="160" cy="122" rx="65" ry="7" opacity=".6"/></g>
+<g filter="url(#glow)" fill="#d497ff"><path d="M153 120Q94 98 136 51L138 72Q137 45 176 13Q157 50 186 62L187 44Q222 98 153 120"/></g>
+<path fill="url(#soul)" stroke="#fff2ff" stroke-width="2" d="M155 114C121 111 110 76 135 58Q127 73 141 77Q138 47 173 22C155 66 192 52 185 84Q193 77 195 64Q210 107 172 111L185 117Q159 124 155 114Z"/>
+<path fill="#371951" d="M142 82Q151 86 155 96Q142 96 142 82M180 80Q179 94 166 95Q168 86 180 80"/>
+<g stroke="#1b1036" stroke-width="3.5" stroke-linejoin="round">
+<path fill="#9674cc" d="M134 186L108 163L82 123L72 91L81 92L96 119L119 137L103 112L101 94L110 99L133 128L165 149L209 140L184 193Z"/>
+<path fill="#dcbdff" d="M128 186L99 163L75 141L58 109L71 112L89 134L132 148L168 148L194 137L218 115L221 127L198 159L175 184Z"/>
+<path d="M87 138L103 155L137 171L163 155L126 156Z" fill="#8055b7" stroke="none"/>
+<path fill="#c993ff" d="M143 186L153 160L188 149L210 137L227 139L200 156L188 178L169 195Z"/>
+<path fill="#533183" d="M117 218L115 174L164 184L187 171L201 218Z"/>
+<path fill="#edbb6b" d="M114 172L157 180L188 167L192 179L158 194L115 184Z"/>
+<path fill="#a65cee" d="M156 169L170 184L158 201L144 185Z"/></g>
+<path d="M156 176L161 184L156 193L151 184Z" fill="#fff"/>
+</svg>
+<div class="bio">
+<div class="name"><h3><span class="rank">#1</span> Ollie</h3><span class="size"><svg aria-hidden="true" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 18L1 4L12 1L13 4"/><rect x="7" y="6" width="11" height="15" rx="1.5"/><path fill="currentColor" d="M12.5 11L14 13.5L12.5 16L11 13.5Z"/></svg>14 cards</span></div>
+<div class="vibe">Soul Shepherd</div>
+<p>Ollie drew a free Soul, then played <b>Calcify+</b> before Osty attacked. That order let him see his options and put the setup in place before the hits.</p>
+<p><b>Build strength</b> · A compact summon deck gives him frequent chances to draw setup and attacks together. That makes the sequence easier to repeat.</p>
+<p><b>Next move</b> · Prioritize a cheap, reliable block upgrade over another attack. After free draw, reserve enough energy to defend, then line up Calcify+ before triggering Osty’s attacks.</p></div></article>
+<article style="--accent:#64eed1;--shade:#105750">
+<svg class="art" aria-hidden="true" viewBox="0 0 320 214" preserveAspectRatio="xMidYMid slice" style="color:#64eed1">
+<!-- A crowned skeletal hound beneath a ticking Doom dial -->
+<defs><radialGradient id="sky0" cy=".46" r=".7"><stop stop-color="#64eed1"/><stop offset=".46" stop-color="#105750"/><stop offset="1" stop-color="#051c24"/></radialGradient></defs>
+<path fill="url(#sky0)" d="M0 0h320v214H0z"/>
+<g fill="none" stroke="currentColor" stroke-width=".85" opacity=".7"><circle cx="160" cy="97" r="83"/><circle cx="160" cy="97" r="89" stroke-dasharray="1 5"/><path d="M7 61V19L19 7H83M237 7H301L313 19V61M10 42L42 10M278 10L310 42"/></g>
+<path fill="#051c24" opacity=".54" d="M0 134L18 99L39 124L45 117L79 161L103 149L172 197L220 136L237 147L280 94L289 126L320 82V214H0Z"/>
+<g fill="#051c24"><use href="#ruins"/><use href="#ruins" transform="translate(320 12) scale(-1 1)"/></g>
+<g fill="currentColor"><use href="#star" x="14" y="13"/><circle cx="121" cy="70" r="0.89" opacity=".68"/><circle cx="228" cy="127" r="1.35" opacity=".68"/><circle cx="42" cy="23" r="0.43" opacity=".68"/><circle cx="149" cy="80" r="0.89" opacity=".68"/><circle cx="256" cy="137" r="1.35" opacity=".68"/><use href="#star" x="70" y="33"/><circle cx="177" cy="90" r="0.89" opacity=".68"/><circle cx="284" cy="147" r="1.35" opacity=".68"/><circle cx="98" cy="43" r="0.43" opacity=".68"/><circle cx="205" cy="100" r="0.89" opacity=".68"/><circle cx="19" cy="157" r="1.35" opacity=".68"/><use href="#star" x="126" y="53"/><circle cx="233" cy="110" r="0.89" opacity=".68"/><circle cx="47" cy="167" r="1.35" opacity=".68"/><circle cx="154" cy="63" r="0.43" opacity=".68"/><circle cx="261" cy="120" r="0.89" opacity=".68"/><circle cx="75" cy="16" r="1.35" opacity=".68"/><use href="#star" x="182" y="73"/><circle cx="289" cy="130" r="0.89" opacity=".68"/><circle cx="103" cy="26" r="1.35" opacity=".68"/><circle cx="210" cy="83" r="0.43" opacity=".68"/><circle cx="24" cy="140" r="0.89" opacity=".68"/><circle cx="131" cy="36" r="1.35" opacity=".68"/><use href="#star" x="238" y="93"/><circle cx="52" cy="150" r="0.89" opacity=".68"/><circle cx="159" cy="46" r="1.35" opacity=".68"/><circle cx="266" cy="103" r="0.43" opacity=".68"/><circle cx="80" cy="160" r="0.89" opacity=".68"/><circle cx="187" cy="56" r="1.35" opacity=".68"/><use href="#star" x="294" y="113"/><circle cx="108" cy="170" r="0.89" opacity=".68"/><circle cx="215" cy="66" r="1.35" opacity=".68"/><circle cx="29" cy="123" r="0.43" opacity=".68"/></g>
+<g fill="none" stroke="currentColor"><circle cx="160" cy="97" r="78" stroke-dasharray="1.4 8.81" stroke-width="7"/><path d="M160 12V36M75 97H97M245 97H224M102 39l14 14m102-14-14 14" stroke-width="3"/></g>
+<path fill="#27cdad" d="M59 194Q95 160 72 125Q104 143 80 75Q102 95 109 124Q98 69 147 31Q125 84 160 102L186 175Z"/>
+<path fill="#a9ffe9" d="M87 174Q107 149 94 109Q110 144 122 140Q111 105 140 77L143 167Z"/>
+<g stroke="#041f27" stroke-width="4" stroke-linejoin="round">
+<path fill="#092c31" d="M72 208L100 176L83 180L123 132L109 91L186 103L215 169L177 160L194 189L167 179L178 210Z"/>
+<path d="M120 145L93 177L138 155L118 190L157 162" fill="#19736a"/>
+<path d="M127 122L153 167L185 168L216 180L231 158L186 142L157 125Z" fill="#91c9b8"/>
+<path d="M143 121L181 169L206 158L226 160L246 120L190 101Z"/>
+<path d="M123 98L90 40L124 56L154 80L203 82L213 101L254 116L248 133L232 139L223 160L216 137L205 148L197 130L172 127L165 143L131 137L112 113Z" fill="url(#bone)"/>
+<path d="M114 111L135 94L123 69L101 52L125 61L157 81L139 113L148 133Z" fill="#549b8c" stroke="none"/>
+<path d="M207 114l15 4-8 4ZM242 129l-12-8 18-2ZM169 93L195 111L175 119L155 108Z" fill="#072028"/>
+<path fill="#f4ca77" d="M137 83L129 44L151 59L165 22L179 55L202 40L197 81L166 77Z"/>
+<path d="M135 72L165 66L198 70M165 44l-6 11 6 6 6-6Z" fill="#18ecc1" stroke-width="3"/>
+</g>
+<path fill="#38ffcf" filter="url(#glow)" d="M160 99L187 110L170 111Z"/>
+<path fill="#c8fff4" d="M160 99L187 110L170 109Z"/>
+<path d="M140 87l11 7-8 10m51-19-6 8 8 5m-48 51 13 11" stroke="#183e3f" stroke-width="2" fill="none"/>
+</svg>
+<div class="bio">
+<div class="name"><h3><span class="rank">#2</span> Smarks</h3><span class="size"><svg aria-hidden="true" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 18L1 4L12 1L13 4"/><rect x="7" y="6" width="11" height="15" rx="1.5"/><path fill="currentColor" d="M12.5 11L14 13.5L12.5 16L11 13.5Z"/></svg>15 cards</span></div>
+<div class="vibe">Doom’s Watchmaker</div>
+<p>Smarks used defense while setting up <b>Reaper Form</b> and <b>Countdown</b>.</p>
+<p><b>Build strength</b> · His focused Doom/Osty deck can keep pressure on as Doom builds. The catch is the 3 energy needed for both setup cards, especially against an aggressive opener.</p>
+<p><b>Next move</b> · Upgrade cheap defense or take an attack that deals damage immediately. If an enemy threatens a big hit, play just one setup card and save the rest of the energy for block.</p></div></article>
+<article style="--accent:#ffab63;--shade:#8c321b">
+<svg class="art" aria-hidden="true" viewBox="0 0 320 214" preserveAspectRatio="xMidYMid slice" style="color:#ffab63">
+<!-- A blazing anvil struck by a golden bolt -->
+<defs><radialGradient id="sky3" cy=".46" r=".7"><stop stop-color="#ffab63"/><stop offset=".46" stop-color="#8c321b"/><stop offset="1" stop-color="#2b0f18"/></radialGradient></defs>
+<path fill="url(#sky3)" d="M0 0h320v214H0z"/>
+<g fill="none" stroke="currentColor" stroke-width=".85" opacity=".7"><circle cx="160" cy="97" r="83"/><circle cx="160" cy="97" r="89" stroke-dasharray="1 5"/><path d="M7 61V19L19 7H83M237 7H301L313 19V61M10 42L42 10M278 10L310 42"/></g>
+<path fill="#2b0f18" opacity=".54" d="M0 134L18 99L39 124L45 117L79 161L103 149L172 197L220 136L237 147L280 94L289 126L320 82V214H0Z"/>
+<g fill="#2b0f18"><use href="#ruins"/><use href="#ruins" transform="translate(320 12) scale(-1 1)"/></g>
+<g fill="currentColor"><use href="#star" x="101" y="145"/><circle cx="208" cy="41" r="0.89" opacity=".68"/><circle cx="22" cy="98" r="1.35" opacity=".68"/><circle cx="129" cy="155" r="0.43" opacity=".68"/><circle cx="236" cy="51" r="0.89" opacity=".68"/><circle cx="50" cy="108" r="1.35" opacity=".68"/><use href="#star" x="157" y="165"/><circle cx="264" cy="61" r="0.89" opacity=".68"/><circle cx="78" cy="118" r="1.35" opacity=".68"/><circle cx="185" cy="14" r="0.43" opacity=".68"/><circle cx="292" cy="71" r="0.89" opacity=".68"/><circle cx="106" cy="128" r="1.35" opacity=".68"/><use href="#star" x="213" y="24"/><circle cx="27" cy="81" r="0.89" opacity=".68"/><circle cx="134" cy="138" r="1.35" opacity=".68"/><circle cx="241" cy="34" r="0.43" opacity=".68"/><circle cx="55" cy="91" r="0.89" opacity=".68"/><circle cx="162" cy="148" r="1.35" opacity=".68"/><use href="#star" x="269" y="44"/><circle cx="83" cy="101" r="0.89" opacity=".68"/><circle cx="190" cy="158" r="1.35" opacity=".68"/><circle cx="297" cy="54" r="0.43" opacity=".68"/><circle cx="111" cy="111" r="0.89" opacity=".68"/><circle cx="218" cy="168" r="1.35" opacity=".68"/><use href="#star" x="32" y="64"/><circle cx="139" cy="121" r="0.89" opacity=".68"/><circle cx="246" cy="17" r="1.35" opacity=".68"/><circle cx="60" cy="74" r="0.43" opacity=".68"/><circle cx="167" cy="131" r="0.89" opacity=".68"/><circle cx="274" cy="27" r="1.35" opacity=".68"/><use href="#star" x="88" y="84"/><circle cx="195" cy="141" r="0.89" opacity=".68"/><circle cx="302" cy="37" r="1.35" opacity=".68"/><circle cx="116" cy="94" r="0.43" opacity=".68"/></g>
+<path d="M96 174C51 123 106 104 80 70Q108 83 118 107Q96 58 155 27Q133 72 157 84L198 43L188 103Q227 83 220 59Q268 106 218 154Z" fill="#ed4820"/>
+<path d="M124 156Q75 131 103 94Q104 123 127 115Q114 88 138 74L149 102L195 70L176 128Q211 115 221 91Q239 157 177 153Z" fill="#ffac2e"/>
+<path d="M181 15L136 81L158 78L141 130L208 55L181 61L213 15Z" fill="#ffefac" filter="url(#glow)"/>
+<path d="M181 15L136 81L158 78L141 130L208 55L181 61L213 15Z" fill="#fff8c8" stroke="#fa8a1b" stroke-width="3"/>
+<g stroke="#300f1a" stroke-width="4" stroke-linejoin="round">
+<path d="M62 111H122V103H252L236 134H210Q180 161 222 174L228 190H93L98 175Q148 161 112 140Q78 136 62 111Z" fill="url(#iron)"/>
+<path d="M63 111H119V104H252L241 120H79Z" fill="#ffd179"/>
+<path d="M100 175L150 165L212 175L225 188H96Z" fill="#502837"/>
+<path d="M137 138L161 120L185 137L162 162Z" fill="#fa842a"/>
+<path d="M161 128L174 138L161 151L149 138Z" fill="#fff1a3" stroke-width="2"/></g>
+<path d="M120 109L95 85M121 103L114 80M177 95L215 80M191 98L242 95" stroke="#fff8bf" stroke-width="3"/>
+<path d="M101 183H220M127 109H240" stroke="#ff9544" stroke-width="3"/>
+</svg>
+<div class="bio">
+<div class="name"><h3><span class="rank">#3</span> Spilio</h3></div>
+<div class="vibe">Ember Smith</div>
+<p>Spilio softened an attack with <b>Taunt</b> and free <b>Dark Shackles</b>. He also replayed attacks with <b>One-Two Punch+</b>. On another turn, he spent energy before using free draw, narrowing his options.</p>
+<p><b>Build strength</b> · Utility and Vulnerable support burst damage, while Demon Form gives him scaling. A curse and extra Anger copies can crowd defense out of later hands.</p>
+<p><b>Next move</b> · Draw for free first, then budget for the incoming hit before choosing an attack to replay. Prioritize removing the curse.</p></div></article>
+<article style="--accent:#7dcaff;--shade:#1f5389">
+<svg class="art" aria-hidden="true" viewBox="0 0 320 214" preserveAspectRatio="xMidYMid slice" style="color:#7dcaff">
+<!-- A silver crescent scythe under a blue moon -->
+<defs><radialGradient id="sky2" cy=".46" r=".7"><stop stop-color="#7dcaff"/><stop offset=".46" stop-color="#1f5389"/><stop offset="1" stop-color="#091830"/></radialGradient></defs>
+<path fill="url(#sky2)" d="M0 0h320v214H0z"/>
+<g fill="none" stroke="currentColor" stroke-width=".85" opacity=".7"><circle cx="160" cy="97" r="83"/><circle cx="160" cy="97" r="89" stroke-dasharray="1 5"/><path d="M7 61V19L19 7H83M237 7H301L313 19V61M10 42L42 10M278 10L310 42"/></g>
+<path fill="#091830" opacity=".54" d="M0 134L18 99L39 124L45 117L79 161L103 149L172 197L220 136L237 147L280 94L289 126L320 82V214H0Z"/>
+<g fill="#091830"><use href="#ruins"/><use href="#ruins" transform="translate(320 12) scale(-1 1)"/></g>
+<g fill="currentColor"><use href="#star" x="72" y="101"/><circle cx="179" cy="158" r="0.89" opacity=".68"/><circle cx="286" cy="54" r="1.35" opacity=".68"/><circle cx="100" cy="111" r="0.43" opacity=".68"/><circle cx="207" cy="168" r="0.89" opacity=".68"/><circle cx="21" cy="64" r="1.35" opacity=".68"/><use href="#star" x="128" y="121"/><circle cx="235" cy="17" r="0.89" opacity=".68"/><circle cx="49" cy="74" r="1.35" opacity=".68"/><circle cx="156" cy="131" r="0.43" opacity=".68"/><circle cx="263" cy="27" r="0.89" opacity=".68"/><circle cx="77" cy="84" r="1.35" opacity=".68"/><use href="#star" x="184" y="141"/><circle cx="291" cy="37" r="0.89" opacity=".68"/><circle cx="105" cy="94" r="1.35" opacity=".68"/><circle cx="212" cy="151" r="0.43" opacity=".68"/><circle cx="26" cy="47" r="0.89" opacity=".68"/><circle cx="133" cy="104" r="1.35" opacity=".68"/><use href="#star" x="240" y="161"/><circle cx="54" cy="57" r="0.89" opacity=".68"/><circle cx="161" cy="114" r="1.35" opacity=".68"/><circle cx="268" cy="171" r="0.43" opacity=".68"/><circle cx="82" cy="67" r="0.89" opacity=".68"/><circle cx="189" cy="124" r="1.35" opacity=".68"/><use href="#star" x="296" y="20"/><circle cx="110" cy="77" r="0.89" opacity=".68"/><circle cx="217" cy="134" r="1.35" opacity=".68"/><circle cx="31" cy="30" r="0.43" opacity=".68"/><circle cx="138" cy="87" r="0.89" opacity=".68"/><circle cx="245" cy="144" r="1.35" opacity=".68"/><use href="#star" x="59" y="40"/><circle cx="166" cy="97" r="0.89" opacity=".68"/><circle cx="273" cy="154" r="1.35" opacity=".68"/><circle cx="87" cy="50" r="0.43" opacity=".68"/></g>
+<circle cx="169" cy="96" r="62" fill="#95e4ff" opacity=".19"/>
+<path fill="#b7eeff" opacity=".6" d="M207 45A63 63 0 1 0 229 108Q198 153 145 127Q96 74 160 33Q186 29 207 45Z"/>
+<g stroke="#061a32" stroke-width="4" stroke-linejoin="round">
+<path stroke-width="18" d="M101 218L216 32"/><path stroke="#9a6844" stroke-width="10" d="M101 218L216 32"/>
+<path d="M106 210L214 36" stroke="#f6ca86" stroke-width="2"/>
+<path d="M127 177L139 185M132 168L145 176M138 159L151 167M144 150L157 158M150 141L163 149" stroke="#392841" stroke-width="6"/>
+<path fill="url(#ice)" d="M43 157Q49 18 198 42L230 30L221 51L262 91L220 74L224 89L190 84Q100 50 43 157Z"/>
+<path fill="#266096" d="M57 128Q87 32 192 54L184 71Q109 51 57 128Z" stroke="none"/>
+<path fill="#efbe70" d="M171 72L185 32L227 52L206 96L177 89L166 102Z"/>
+<path fill="#112f55" d="M175 63L195 42L220 63L196 88Z"/>
+<path fill="#73f7ff" d="M182 65L195 51L209 64L195 79Z"/>
+<path d="M226 28L217 16L198 28L220 42Z" fill="#ffdb85"/>
+</g>
+<path d="M55 126Q83 38 176 44M200 65L194 56L187 65" stroke="#fff" stroke-width="3" fill="none"/>
+<g fill="none" stroke="#99efff" stroke-width="2"><path d="M175 91Q159 127 191 134T224 163"/><circle cx="224" cy="169" r="6"/></g>
+<path d="M224 173L234 186L224 199L214 186Z" fill="#82ffff"/>
+</svg>
+<div class="bio">
+<div class="name"><h3><span class="rank">#4</span> Koon</h3><span class="size"><svg aria-hidden="true" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 18L1 4L12 1L13 4"/><rect x="7" y="6" width="11" height="15" rx="1.5"/><path fill="currentColor" d="M12.5 11L14 13.5L12.5 16L11 13.5Z"/></svg>25 cards</span></div>
+<div class="vibe">Doom Harvester</div>
+<p>Koon upgraded <b>Scythe+</b> and recently spent 2 energy on an attack. The attack’s identity and payoff are unclear, so the spend alone tells us little about its timing.</p>
+<p><b>Build strength</b> · His team-Doom deck offers strong burst. At 25 cards, he risks drawing the payoff and the team’s setup on different turns.</p>
+<p><b>Next move</b> · Trim a low-impact attack that duplicates another card’s job. Keep essential block. Before committing energy, agree on a target and check whether teammates can supply Doom this turn.</p></div></article></section>
+<section class="tiers">
+<h2><svg aria-hidden="true" viewBox="0 0 60 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 24L4 6L21 15L30 2L39 15L56 6L50 24ZM12 29H48"/><path fill="currentColor" d="M30 10L34 16L30 21L26 16Z"/></svg>Why this order</h2>
+<div class="row"><strong>First &amp; second</strong><p><b>Ollie</b> edges <b>Smarks</b> because his compact deck supports the precise attack sequence he showed. Smarks defended well during setup, but paying 3 energy for it leaves less room to adapt to a dangerous opening hand.</p></div>
+<div class="row"><strong>Third &amp; fourth</strong><p><b>Spilio</b> trails Smarks on draw timing and consistency. His effective mitigation and attack replays give him a narrow edge over <b>Koon</b>, whose burst depends more on drawing the right cards when teammates are ready. A coordinated Doom turn could easily flip the pair.</p></div>
+</section>
+<p class="note">Coverage varied by player, and part of Ollie’s deck was out of view. Missing footage lowers confidence and carries no penalty. Team effects, mods, console-added resources and unknown relic effects make individual contributions hard to isolate.</p>
+</main>
+</body></html>
